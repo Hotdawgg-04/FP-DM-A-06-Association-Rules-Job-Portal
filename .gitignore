@@ -3,7 +3,6 @@
 .env.*
 !.env.example
 .env.example
-.gitignore
 
 # Python cache & Jupyter checkpoints
 __pycache__/
