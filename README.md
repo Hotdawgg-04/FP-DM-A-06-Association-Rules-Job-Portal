@@ -15,11 +15,12 @@ FP-DM-A-06-Association Rules Job Portal/
 │   ├── raw/
 │   │   ├── Lokal Indonesia/                         # Dataset mentah portal Indonesia (JANGAN DIEDIT MANUAL)
 │   │   │   ├── kalibrr_raw.csv & .json              # Kalibrr Indonesia (Public Search JSON)
-│   │   │   ├── dealls_raw.csv & .json               # Dealls Indonesia (Public JSON)
+│   │   │   ├── dealls_raw.csv & .json               # Dealls Indonesia (Public JSON + Detail HTML/JSON-LD)
+│   │   │   ├── glints_raw.csv & .json               # Glints Indonesia (Official Sitemap + __NEXT_DATA__/JSON-LD)
 │   │   │   ├── techinasia_raw.csv & .json           # Tech in Asia Jobs (Public JSON)
 │   │   │   ├── foundit_raw.csv & .json              # Foundit Indonesia (Sitemap + BeautifulSoup JSON-LD)
 │   │   │   ├── kitalulus_raw.csv & .json            # KitaLulus Indonesia (Sitemap + BeautifulSoup HTML)
-│   │   │   ├── FP-DM-A-06-DATASET-RAW.csv           # Gabungan mentah portal lokal Indonesia
+│   │   │   ├── FP-DM-A-06-DATASET-RAW.csv           # Gabungan mentah 6 portal lokal Indonesia
 │   │   │   └── Official API/                        # Output dari 01b_Official_API_Access_Indonesia.ipynb
 │   │   │       ├── careerjet_api_raw.csv & .json
 │   │   │       ├── jooble_api_raw.csv & .json
@@ -34,8 +35,8 @@ FP-DM-A-06-Association Rules Job Portal/
 │   │       ├── remotive_raw.csv & .json
 │   │       └── FP-DM-A-06-DATASET-GLOBAL-RAW.csv    # Gabungan mentah 4 portal global
 │   └── processed/                                   # Output tahap Data Preparation & Modeling (tahap lanjut)
-├── 01_Scraping_Portal_Indonesia.ipynb               # Data Acquisition Lokal (Kalibrr, Dealls, TIA, Foundit, KitaLulus)
-├── 01b_Official_API_Access_Indonesia.ipynb          # Data Acquisition Lokal via Official API Key (Careerjet, Jooble, JSearch)
+├── 01_Scraping_Portal_Indonesia.ipynb               # Data Acquisition Lokal (Kalibrr, Dealls, Glints, TIA, Foundit, KitaLulus)
+├── 01b_Official_API_Access_Indonesia.ipynb          # Data Acquisition Lokal via Official API Key (Careerjet, Jooble, JSearch, LinkedIn)
 ├── 02_Scraping_Portal_Global_Opsional.ipynb         # Data Acquisition Global Opsional (Himalayas, Arbeitnow, RemoteOK, Remotive)
 ├── 03_Data_Understanding_and_EDA.ipynb              # Step 2 CRISP-DM: Data Understanding & EDA Visual
 ├── .env.example                                     # Template variabel API Key untuk tim
@@ -51,10 +52,10 @@ FP-DM-A-06-Association Rules Job Portal/
 | Tahap CRISP-DM | File Terkait | Status | Keterangan untuk Tim |
 | :--- | :--- | :---: | :--- |
 | **1. Business Understanding** | Laporan BAB I | **Siap ditulis** | Latar belakang, rumusan masalah, tujuan, dan batasan masalah. |
-| **2a. Data Acquisition (Lokal)** | `01_Scraping_Portal_Indonesia.ipynb` | **Selesai (5 Portal)** | Terkumpul **7.611 baris mentah** dari Kalibrr (`3.354`), Dealls (`2.426`), Foundit ID (`1.031`), KitaLulus (`500`), & Tech in Asia (`300`). |
+| **2a. Data Acquisition (Lokal)** | `01_Scraping_Portal_Indonesia.ipynb` | **Selesai (6 Portal)** | Terkumpul **9.564 baris mentah** dari Kalibrr (`3.354`), Dealls (`2.426`), Glints ID (`1.953`), Foundit ID (`1.031`), KitaLulus (`500`), & Tech in Asia (`300`). |
 | **2b. Data Acquisition (API Access Lokal)** | `01b_Official_API_Access_Indonesia.ipynb` | **Selesai (`1.723` baris)** | Terkumpul **1.723 baris mentah** dari Careerjet (`883`), Fantastic LinkedIn (`400`), JSearch (`283`), LinkedIn RapidAPI (`150`), & Jooble (`7`). |
 | **2c. Data Acquisition (Global - Opsional)** | `02_Scraping_Portal_Global_Opsional.ipynb` | **Siap pakai** | Opsional untuk pembanding pasar global (Himalayas, Arbeitnow, RemoteOK, Remotive). |
-| **2d. Data Understanding & EDA** | `03_Data_Understanding_and_EDA.ipynb` | **Selesai (Gabungan `9.334` baris)** | Mengaudit gabungan 5 portal scraping + 5 sumber API Access (17 atribut, 6 dimensi kualitas, & grafik EDA). |
+| **2d. Data Understanding & EDA** | `03_Data_Understanding_and_EDA.ipynb` | **Selesai (Gabungan `11.287` baris)** | Mengaudit gabungan 6 portal scraping + 5 sumber API Access (17 atribut mentah, 6 dimensi kualitas, & grafik EDA). |
 | **3. Data Preparation** | *(Berikutnya: `04_Data_Preparation.ipynb`)* | **Belum dibuat** | Filter lokasi Indonesia + SE/DS, *HTML cleaning*, deduplikasi lintas-portal (*hash*), ekstraksi kamus *skill*, & `TransactionEncoder` (matriks 1/0). |
 | **4. Modeling & 5. Evaluation** | *(Berikutnya: `05_Modeling_Apriori.ipynb`)* | **Belum dibuat** | Algoritma **Apriori** (`mlxtend`), tuning `min_support` & `min_confidence`, evaluasi *Support, Confidence, Lift*, analisis per bidang (SE vs DS) & lintas bidang. |
 | **6. Deployment (Streamlit)** | *(Berikutnya: `app.py`)* | **Belum dibuat** | Aplikasi Streamlit interaktif (EDA + filter aturan asosiasi + *network graph* skill). |
@@ -66,7 +67,8 @@ FP-DM-A-06-Association Rules Job Portal/
 Untuk dokumentasi **BAB II (Metodologi)** sesuai modul *Week 10*:
 1. **Portal Lokal di `01_Scraping_Portal_Indonesia.ipynb` (Tanpa API Key, Lolos Audit `robots.txt`):**
    - **Kalibrr (`kalibrr.com/robots.txt`)**: Diizinkan pada pencarian publik.
-   - **Dealls (`dealls.com/robots.txt`)**: Diizinkan (`Allow: /`), `limit <= 55`.
+   - **Dealls (`dealls.com/robots.txt`)**: Diizinkan (`Allow: /`), `limit <= 55` + pengayaan halaman detail HTML/JSON-LD (`Deskripsi Pekerjaan` & `Kualifikasi`).
+   - **Glints Indonesia (`glints.com/robots.txt`)**: Parameter `?` pada `/explore?*` dibatasi, namun menyediakan sitemap resmi `sitemap_index.xml` (`756` file `sitemap_job_id_*.xml`) dan mengizinkan halaman detail `/id/opportunities/jobs/{slug}/{uuid}` (`__NEXT_DATA__` + JSON-LD `JobPosting`).
    - **Tech in Asia Jobs (`techinasia.com/robots.txt`)**: Diizinkan pada `/api/2.0/job-postings`.
    - **Foundit Indonesia (`foundit.id/robots.txt`)**: Diizinkan pada `active-jobs-sitemap0.xml.gz` + HTML Parsing `BeautifulSoup` (JSON-LD `JobPosting`).
    - **KitaLulus (`kitalulus.com/robots.txt`)**: Diizinkan untuk `User-Agent: *` melalui `sitemap.xml` (`189` file `sitemap-jobs/job-detail-*.xml`) + HTML Parsing `BeautifulSoup` (menyimpan pula riwayat lowongan historis seperti paper acuan).
@@ -74,9 +76,11 @@ Untuk dokumentasi **BAB II (Metodologi)** sesuai modul *Week 10*:
    - **Careerjet Official API v4 (`locale_code=id_ID`)**: Pengganti resmi karena halaman HTML Careerjet melarang *bot crawler*. Daftar kunci gratis di akun Publisher Careerjet (`careerjet.co.id/partners/api`).
    - **Jooble Official API (`jooble.org/api/{key}`)** *(atau `id.jooble.org` bila mendaftar di domain `.id`)*: Agregator lowongan resmi (`jooble.org/api/about`).
    - **JSearch via RapidAPI (`country=id`)**: Mengambil hasil indeks Google for Jobs Indonesia (mencakup lowongan dari LinkedIn, Indeed, JobStreet, dll. tanpa melanggar proteksi `403` situs asli).
+   - **Fantastic.jobs & LinkedIn Job Search RapidAPI**: Mengambil lowongan aktif LinkedIn Indonesia secara terstruktur.
 3. **Portal yang Tidak Di-scrape Langsung:**
    - **LinkedIn, Jora ID, NodeFlair**: Dilarang oleh `robots.txt`.
-   - **JobStreet, Glints, Indeed, Cake.me, Loker.id, Prosple, Dicoding**: Diblokir proteksi server/WAF (`HTTP 403` / `202`).
+   - **JobStreet (`id.jobstreet.com` / `ph.jobstreet.com`)**: Melarang `/api/jobsearch/`, `/graphql`, serta `*/job/` pada `robots.txt` dan menerapkan proteksi anti-bot **Cloudflare Challenge (`HTTP 403` — `Just a moment...`)**.
+   - **Indeed, Cake.me, Loker.id, Prosple, Dicoding**: Diblokir proteksi server/WAF (`HTTP 403` / `202`).
 
 ---
 
