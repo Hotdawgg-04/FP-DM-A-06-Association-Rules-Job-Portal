@@ -1,9 +1,10 @@
-# FP-DM-A-06 — Association Rule Mining Job Portal
+# FP-DM-A-06 — Association Rule Mining Job Portal (Indonesia)
 
-**Judul Proyek:**
-> *Penerapan Association Rule Mining Menggunakan Algoritma Apriori untuk Mengungkap Pola Kebutuhan Skill Bidang Software Engineering dan Data Science Melalui Web Scraping*
+**Cakupan Proyek (Tersedia 2 Jalur Terpisah untuk Eksperimen & Laporan):**
+- **Jalur A (Fokus Software Engineering & Data Science):** *Penerapan Association Rule Mining Menggunakan Algoritma Apriori untuk Mengungkap Pola Kebutuhan Skill Bidang Software Engineering dan Data Science Melalui Web Scraping*
+- **Jalur B (Ekspansi All-IT / ICT — 7 Rumpun):** *Cakupan Seluruh Bidang Teknologi Informasi / ICT (Software Engineering, Data Science, IT Support, Network/Infra, Cybersecurity, UI/UX, & IT PM/BA/ERP)*
 
-Proyek ini disusun mengikuti framework **CRISP-DM**, modul kuliah Data Mining (*Week 1–10*), ketentuan **Panduan Final Project Data Mining**, serta paper acuan *Association Rule Mining for Uncovering Co-occurring Skill Sets in Multi-Portal ICT Job Advertisements* (Samwi et al., 2026).
+Proyek ini disusun mengikuti framework **CRISP-DM**, modul kuliah Data Mining (*Week 1–10*, *Modul Eps 4 & Eps 7*), ketentuan **Panduan Final Project Data Mining**, serta paper acuan *Association Rule Mining for Uncovering Co-occurring Skill Sets in Multi-Portal ICT Job Advertisements* (Samwi et al., 2026).
 
 ---
 
@@ -20,7 +21,13 @@ FP-DM-A-06-Association Rules Job Portal/
 │   │   │   ├── techinasia_raw.csv & .json           # Tech in Asia Jobs (Public JSON)
 │   │   │   ├── foundit_raw.csv & .json              # Foundit Indonesia (Sitemap + BeautifulSoup JSON-LD)
 │   │   │   ├── kitalulus_raw.csv & .json            # KitaLulus Indonesia (Sitemap + BeautifulSoup HTML)
-│   │   │   ├── FP-DM-A-06-DATASET-RAW.csv           # Gabungan mentah 6 portal lokal Indonesia
+│   │   │   ├── FP-DM-A-06-DATASET-RAW.csv           # Gabungan mentah 6 portal lokal Indonesia (9.564 baris)
+│   │   │   ├── Ekspansi IT/                         # Output 01c_Scraping_Ekspansi_IT_Indonesia.ipynb (Non-SE/DS IT)
+│   │   │   │   ├── kalibrr_ext_raw.csv & .json
+│   │   │   │   ├── glints_ext_raw.csv & .json
+│   │   │   │   ├── foundit_ext_raw.csv & .json
+│   │   │   │   ├── kitalulus_ext_raw.csv & .json
+│   │   │   │   └── FP-DM-A-06-DATASET-RAW-EKSPANSI-IT.csv  # Tambahan 2.334 baris All-IT
 │   │   │   └── Official API/                        # Output dari 01b_Official_API_Access_Indonesia.ipynb
 │   │   │       ├── careerjet_api_raw.csv & .json
 │   │   │       ├── jooble_api_raw.csv & .json
@@ -34,11 +41,30 @@ FP-DM-A-06-Association Rules Job Portal/
 │   │       ├── remoteok_raw.csv & .json
 │   │       ├── remotive_raw.csv & .json
 │   │       └── FP-DM-A-06-DATASET-GLOBAL-RAW.csv    # Gabungan mentah 4 portal global
-│   └── processed/                                   # Output tahap Data Preparation & Modeling (tahap lanjut)
-├── 01_Scraping_Portal_Indonesia.ipynb               # Data Acquisition Lokal (Kalibrr, Dealls, Glints, TIA, Foundit, KitaLulus)
-├── 01b_Official_API_Access_Indonesia.ipynb          # Data Acquisition Lokal via Official API Key (Careerjet, Jooble, JSearch, LinkedIn)
+│   └── processed/                                   # Output Data Preparation terpisah per jalur
+│       ├── SE_DS/                                   # Jalur A: Khusus Software Engineering & Data Science
+│       │   ├── FP-DM-A-06-SE-DS-DATASET-CLEAN.csv          # 1.686 transaksi SE & DS bersih + metadata
+│       │   ├── FP-DM-A-06-SE-DS-APRIORI-MATRIX-ALL.csv     # 1.686 transaksi x 109 skill unik
+│       │   ├── FP-DM-A-06-SE-DS-APRIORI-MATRIX-SE.csv      # 1.383 transaksi x 108 skill unik
+│       │   ├── FP-DM-A-06-SE-DS-APRIORI-MATRIX-DS.csv      # 311 transaksi x 90 skill unik
+│       │   └── FP-DM-A-06-SE-DS-PREP-SUMMARY.json
+│       └── ALL_IT/                                  # Jalur B: Cakupan All-IT / ICT (7 Rumpun)
+│           ├── FP-DM-A-06-ALL-IT-DATASET-CLEAN.csv         # 3.172 transaksi All-IT bersih + metadata
+│           ├── FP-DM-A-06-ALL-IT-APRIORI-MATRIX-ALL.csv    # 3.172 transaksi x 152 skill unik
+│           ├── FP-DM-A-06-ALL-IT-APRIORI-MATRIX-SE.csv     # 1.441 transaksi x 151 skill
+│           ├── FP-DM-A-06-ALL-IT-APRIORI-MATRIX-DS.csv     # 313 transaksi x 108 skill
+│           ├── FP-DM-A-06-ALL-IT-APRIORI-MATRIX-INFRA-SUPPORT.csv # 761 x 112 skill
+│           ├── FP-DM-A-06-ALL-IT-APRIORI-MATRIX-CYBERSECURITY.csv # 235 x 88 skill
+│           ├── FP-DM-A-06-ALL-IT-APRIORI-MATRIX-PM-BA-UIUX.csv    # 422 x 113 skill
+│           └── FP-DM-A-06-ALL-IT-PREP-SUMMARY.json
+├── 01_Scraping_Portal_Indonesia.ipynb               # Data Acquisition Lokal Utama (6 Portal: 9.564 baris)
+├── 01b_Official_API_Access_Indonesia.ipynb          # Data Acquisition via API Access (5 Sumber: 1.723 baris)
+├── 01c_Scraping_Ekspansi_IT_Indonesia.ipynb         # Ekspansi Terfokus Sub-Bidang IT Non-SE/DS (4 Portal: 2.334 baris)
 ├── 02_Scraping_Portal_Global_Opsional.ipynb         # Data Acquisition Global Opsional (Himalayas, Arbeitnow, RemoteOK, Remotive)
-├── 03_Data_Understanding_and_EDA.ipynb              # Step 2 CRISP-DM: Data Understanding & EDA Visual
+├── 03_Data_Understanding_and_EDA.ipynb              # Step 2 (Jalur SE & DS): Data Understanding (11.287 baris)
+├── 03b_Data_Understanding_and_EDA_All_IT.ipynb      # Step 2 (Jalur All-IT / ICT): Data Understanding (13.621 baris)
+├── 04_Data_Preparation.ipynb                        # Step 3 (Jalur SE & DS): 1.686 transaksi bersih -> processed/SE_DS/
+├── 04b_Data_Preparation_All_IT.ipynb                # Step 3 (Jalur All-IT / ICT): 3.172 transaksi bersih -> processed/ALL_IT/
 ├── .env.example                                     # Template variabel API Key untuk tim
 ├── .gitignore                                       # Melindungi .env dan file sementara agar tidak ter-push
 ├── requirements.txt                                 # Daftar library Python proyek
@@ -52,12 +78,15 @@ FP-DM-A-06-Association Rules Job Portal/
 | Tahap CRISP-DM | File Terkait | Status | Keterangan untuk Tim |
 | :--- | :--- | :---: | :--- |
 | **1. Business Understanding** | Laporan BAB I | **Siap ditulis** | Latar belakang, rumusan masalah, tujuan, dan batasan masalah. |
-| **2a. Data Acquisition (Lokal)** | `01_Scraping_Portal_Indonesia.ipynb` | **Selesai (6 Portal)** | Terkumpul **9.564 baris mentah** dari Kalibrr (`3.354`), Dealls (`2.426`), Glints ID (`1.953`), Foundit ID (`1.031`), KitaLulus (`500`), & Tech in Asia (`300`). |
+| **2a. Data Acquisition (Lokal Utama)** | `01_Scraping_Portal_Indonesia.ipynb` | **Selesai (6 Portal)** | Terkumpul **9.564 baris mentah** dari Kalibrr (`3.354`), Dealls (`2.426`), Glints ID (`1.953`), Foundit ID (`1.031`), KitaLulus (`500`), & Tech in Asia (`300`). |
+| **2a+. Data Acquisition (Ekspansi IT)** | `01c_Scraping_Ekspansi_IT_Indonesia.ipynb` | **Selesai (`+2.334` baris)** | Ekspansi terfokus sub-bidang IT Non-SE/DS (*Support, Network, Cyber, UI/UX, PM/BA/ERP*): Kalibrr (`1.077`), Glints (`483`), KitaLulus (`417`), Foundit (`357`). |
 | **2b. Data Acquisition (API Access Lokal)** | `01b_Official_API_Access_Indonesia.ipynb` | **Selesai (`1.723` baris)** | Terkumpul **1.723 baris mentah** dari Careerjet (`883`), Fantastic LinkedIn (`400`), JSearch (`283`), LinkedIn RapidAPI (`150`), & Jooble (`7`). |
 | **2c. Data Acquisition (Global - Opsional)** | `02_Scraping_Portal_Global_Opsional.ipynb` | **Siap pakai** | Opsional untuk pembanding pasar global (Himalayas, Arbeitnow, RemoteOK, Remotive). |
-| **2d. Data Understanding & EDA** | `03_Data_Understanding_and_EDA.ipynb` | **Selesai (Gabungan `11.287` baris)** | Mengaudit gabungan 6 portal scraping + 5 sumber API Access (17 atribut mentah, 6 dimensi kualitas, & grafik EDA). |
-| **3. Data Preparation** | *(Berikutnya: `04_Data_Preparation.ipynb`)* | **Belum dibuat** | Filter lokasi Indonesia + SE/DS, *HTML cleaning*, deduplikasi lintas-portal (*hash*), ekstraksi kamus *skill*, & `TransactionEncoder` (matriks 1/0). |
-| **4. Modeling & 5. Evaluation** | *(Berikutnya: `05_Modeling_Apriori.ipynb`)* | **Belum dibuat** | Algoritma **Apriori** (`mlxtend`), tuning `min_support` & `min_confidence`, evaluasi *Support, Confidence, Lift*, analisis per bidang (SE vs DS) & lintas bidang. |
+| **2d. Data Understanding (SE & DS)** | `03_Data_Understanding_and_EDA.ipynb` | **Selesai (`11.287` baris)** | Audit kualitas & EDA gabungan `01` + `01b` khusus konteks SE & Data Science. |
+| **2d+. Data Understanding (All-IT)** | `03b_Data_Understanding_and_EDA_All_IT.ipynb` | **Selesai (`13.621` baris)** | Audit kualitas & EDA gabungan `01` + `01c` + `01b` pada 7 rumpun All-IT / ICT. |
+| **3. Data Preparation (SE & DS)** | `04_Data_Preparation.ipynb` | **Selesai (`1.686` transaksi)** | 4-Tier Dedup + anti-substring regex -> **`1.686` transaksi valid** (`109` skill; SE=`1.383`, DS=`311`) di `data/processed/SE_DS/`. |
+| **3+. Data Preparation (All-IT)** | `04b_Data_Preparation_All_IT.ipynb` | **Selesai (`3.172` transaksi)** | 4-Tier Dedup + 7 rumpun + `152` skill -> **`3.172` transaksi valid** di `data/processed/ALL_IT/`. |
+| **4. Modeling & 5. Evaluation** | *(Berikutnya: `05_Modeling_Apriori.ipynb`)* | **Belum dibuat** | Algoritma **Apriori** (`mlxtend`), skenario `min_support`, *Scatter/Heatmap/Network Graph* (Modul Eps 7). |
 | **6. Deployment (Streamlit)** | *(Berikutnya: `app.py`)* | **Belum dibuat** | Aplikasi Streamlit interaktif (EDA + filter aturan asosiasi + *network graph* skill). |
 
 ---
@@ -65,17 +94,17 @@ FP-DM-A-06-Association Rules Job Portal/
 ## 3. Catatan Responsible Scraping (`robots.txt`) & Pemisahan Metode
 
 Untuk dokumentasi **BAB II (Metodologi)** sesuai modul *Week 10*:
-1. **Portal Lokal di `01_Scraping_Portal_Indonesia.ipynb` (Tanpa API Key, Lolos Audit `robots.txt`):**
+1. **Portal Lokal di `01_Scraping_Portal_Indonesia.ipynb` & `01c_Scraping_Ekspansi_IT_Indonesia.ipynb` (Tanpa API Key, Lolos Audit `robots.txt`):**
    - **Kalibrr (`kalibrr.com/robots.txt`)**: Diizinkan pada pencarian publik.
    - **Dealls (`dealls.com/robots.txt`)**: Diizinkan (`Allow: /`), `limit <= 55` + pengayaan halaman detail HTML/JSON-LD (`Deskripsi Pekerjaan` & `Kualifikasi`).
    - **Glints Indonesia (`glints.com/robots.txt`)**: Parameter `?` pada `/explore?*` dibatasi, namun menyediakan sitemap resmi `sitemap_index.xml` (`756` file `sitemap_job_id_*.xml`) dan mengizinkan halaman detail `/id/opportunities/jobs/{slug}/{uuid}` (`__NEXT_DATA__` + JSON-LD `JobPosting`).
    - **Tech in Asia Jobs (`techinasia.com/robots.txt`)**: Diizinkan pada `/api/2.0/job-postings`.
    - **Foundit Indonesia (`foundit.id/robots.txt`)**: Diizinkan pada `active-jobs-sitemap0.xml.gz` + HTML Parsing `BeautifulSoup` (JSON-LD `JobPosting`).
-   - **KitaLulus (`kitalulus.com/robots.txt`)**: Diizinkan untuk `User-Agent: *` melalui `sitemap.xml` (`189` file `sitemap-jobs/job-detail-*.xml`) + HTML Parsing `BeautifulSoup` (menyimpan pula riwayat lowongan historis seperti paper acuan).
+   - **KitaLulus (`kitalulus.com/robots.txt`)**: Diizinkan untuk `User-Agent: *` melalui `sitemap.xml` (`189` file `sitemap-jobs/job-detail-*.xml`) + HTML Parsing `BeautifulSoup`.
 2. **Official API Access di `01b_Official_API_Access_Indonesia.ipynb` (Berbasis API Key Resmi):**
-   - **Careerjet Official API v4 (`locale_code=id_ID`)**: Pengganti resmi karena halaman HTML Careerjet melarang *bot crawler*. Daftar kunci gratis di akun Publisher Careerjet (`careerjet.co.id/partners/api`).
-   - **Jooble Official API (`jooble.org/api/{key}`)** *(atau `id.jooble.org` bila mendaftar di domain `.id`)*: Agregator lowongan resmi (`jooble.org/api/about`).
-   - **JSearch via RapidAPI (`country=id`)**: Mengambil hasil indeks Google for Jobs Indonesia (mencakup lowongan dari LinkedIn, Indeed, JobStreet, dll. tanpa melanggar proteksi `403` situs asli).
+   - **Careerjet Official API v4 (`locale_code=id_ID`)**: Pengganti resmi karena halaman HTML Careerjet melarang *bot crawler*.
+   - **Jooble Official API (`jooble.org/api/{key}`)**: Agregator lowongan resmi.
+   - **JSearch via RapidAPI (`country=id`)**: Mengambil hasil indeks Google for Jobs Indonesia.
    - **Fantastic.jobs & LinkedIn Job Search RapidAPI**: Mengambil lowongan aktif LinkedIn Indonesia secara terstruktur.
 3. **Portal yang Tidak Di-scrape Langsung:**
    - **LinkedIn, Jora ID, NodeFlair**: Dilarang oleh `robots.txt`.
@@ -92,11 +121,9 @@ pip install -r requirements.txt
 ```
 - Tutup file `.csv` di Excel sebelum menjalankan sel penyimpanan CSV pada notebook.
 
-### B. Menambahkan Data KitaLulus Tanpa Mengulang 4 Portal Sebelumnya
-Karena 4 portal pertama di `data/raw/Lokal Indonesia/` sudah lengkap (`7.111` baris), Anda cukup membuka `01_Scraping_Portal_Indonesia.ipynb` lalu menjalankan:
-1. Sel **Bagian 1** (*Import Library & Konfigurasi*),
-2. Sel **Bagian 7** (*Portal 5 — KitaLulus Indonesia*),
-3. Sel **Bagian 8** (*Penggabungan Dataset Mentah Portal Indonesia*).
+### B. Struktur Modular Akuisisi Data (`01` + `01c` + `01b`)
+- `01_Scraping_Portal_Indonesia.ipynb` menyimpan data utama (`9.564` baris) di `data/raw/Lokal Indonesia/FP-DM-A-06-DATASET-RAW.csv`.
+- `01c_Scraping_Ekspansi_IT_Indonesia.ipynb` secara otomatis melewati `(source_portal, job_id)` dan URL yang sudah ada di `01`, mengambil khusus sub-bidang IT Non-SE/DS (`2.334` baris), dan menyimpannya terpisah di `data/raw/Lokal Indonesia/Ekspansi IT/FP-DM-A-06-DATASET-RAW-EKSPANSI-IT.csv`.
 
 ### C. Menggunakan Notebook Official & Third-Party API (`01b_Official_API_Access_Indonesia.ipynb`)
 
@@ -115,7 +142,7 @@ Karena 4 portal pertama di `data/raw/Lokal Indonesia/` sudah lengkap (`7.111` ba
 3. Hasilnya tersimpan rapi di `data/raw/Lokal Indonesia/Official API/` dalam format `.json` & `.csv` per provider.
 
 ### D. Aturan Data Mentah (`data/raw/`)
-- **Jangan mengedit manual file di dalam `data/raw/`.** Seluruh pembersihan dan penggabungan antara `FP-DM-A-06-DATASET-RAW.csv` dan `FP-DM-A-06-DATASET-OFFICIAL-API-RAW.csv` dilakukan secara terprogram pada tahap **Data Preparation** dan disimpan ke `data/processed/`.
+- **Jangan mengedit manual file di dalam `data/raw/`.** Seluruh pembersihan dan penggabungan antara `FP-DM-A-06-DATASET-RAW.csv`, `FP-DM-A-06-DATASET-RAW-EKSPANSI-IT.csv`, dan `FP-DM-A-06-DATASET-OFFICIAL-API-RAW.csv` dilakukan secara terprogram pada tahap **Data Preparation (`04_Data_Preparation.ipynb`)** dan disimpan ke `data/processed/`.
 
 ---
 

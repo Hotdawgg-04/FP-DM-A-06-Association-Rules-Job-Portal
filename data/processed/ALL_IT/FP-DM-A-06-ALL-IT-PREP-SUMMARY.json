@@ -1,0 +1,88 @@
+{
+  "scope": "All-IT / ICT Indonesia (7 Clusters)",
+  "funnel": [
+    {
+      "stage": "1. Raw Gabungan (01 + 01c + 01b)",
+      "rows": 13621
+    },
+    {
+      "stage": "2a. Setelah Dedup Intra-Sumber",
+      "rows": 11129
+    },
+    {
+      "stage": "2b. Setelah Dedup Overlap LinkedIn",
+      "rows": 11056
+    },
+    {
+      "stage": "2c. Setelah Dedup Hash (Title+Company)",
+      "rows": 9226
+    },
+    {
+      "stage": "2d. Setelah Dedup Deskripsi Identik",
+      "rows": 9150
+    },
+    {
+      "stage": "3a. Setelah Filter Wilayah Indonesia",
+      "rows": 9131
+    },
+    {
+      "stage": "3b. Setelah Filter Domain All-IT (7 Rumpun)",
+      "rows": 3363
+    },
+    {
+      "stage": "4. Transaksi Valid All-IT (>= 1 Skill)",
+      "rows": 3172
+    }
+  ],
+  "domain_counts_final": {
+    "Software Engineering": 1441,
+    "IT Support & Operations": 602,
+    "IT PM / BA / ERP": 337,
+    "Data Science & Analytics": 313,
+    "Cybersecurity & InfoSec": 235,
+    "Network / Infra / SysAdmin": 159,
+    "UI/UX & Product Design": 85
+  },
+  "portal_counts_final": {
+    "Glints ID": 1254,
+    "Foundit ID": 640,
+    "KitaLulus": 541,
+    "JSearch (Google for Jobs)": 168,
+    "Fantastic LinkedIn (Direct)": 149,
+    "Kalibrr": 116,
+    "LinkedIn RapidAPI (Fantastic)": 98,
+    "Tech in Asia": 78,
+    "Dealls": 70,
+    "Careerjet API": 56,
+    "Jooble ID API": 2
+  },
+  "matrix_shapes": {
+    "ALL": [
+      3172,
+      152
+    ],
+    "SE": [
+      1441,
+      151
+    ],
+    "DS": [
+      313,
+      108
+    ],
+    "INFRA_SUPPORT": [
+      761,
+      112
+    ],
+    "CYBERSECURITY": [
+      235,
+      88
+    ],
+    "PM_BA_UIUX": [
+      422,
+      113
+    ]
+  },
+  "unique_skills_extracted": 152,
+  "avg_skills_per_job": 7.49,
+  "median_skills_per_job": 6.0
+}
