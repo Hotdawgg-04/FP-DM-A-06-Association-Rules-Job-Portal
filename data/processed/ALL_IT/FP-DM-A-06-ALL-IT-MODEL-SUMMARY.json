@@ -1,0 +1,476 @@
+{
+  "track": "Jalur B — All-IT / ICT Indonesia (7 Rumpun)",
+  "algorithm": "Apriori (mlxtend)",
+  "max_len": 3,
+  "segment_metrics": {
+    "ALL": {
+      "n_transactions": 3172,
+      "min_support": 0.02,
+      "frequent_itemsets": 997,
+      "rules_exported_conf20": 2886,
+      "strong_rules": 1178,
+      "strong_cross_domain": 541
+    },
+    "SE": {
+      "n_transactions": 1441,
+      "min_support": 0.03,
+      "frequent_itemsets": 1508,
+      "rules_exported_conf20": 4931,
+      "strong_rules": 1992,
+      "strong_cross_domain": 954
+    },
+    "DS": {
+      "n_transactions": 313,
+      "min_support": 0.05,
+      "frequent_itemsets": 609,
+      "rules_exported_conf20": 2058,
+      "strong_rules": 1096,
+      "strong_cross_domain": 429
+    },
+    "INFRA_SUPPORT": {
+      "n_transactions": 761,
+      "min_support": 0.03,
+      "frequent_itemsets": 206,
+      "rules_exported_conf20": 533,
+      "strong_rules": 182,
+      "strong_cross_domain": 33
+    },
+    "CYBERSECURITY": {
+      "n_transactions": 235,
+      "min_support": 0.05,
+      "frequent_itemsets": 523,
+      "rules_exported_conf20": 1778,
+      "strong_rules": 902,
+      "strong_cross_domain": 235
+    },
+    "PM_BA_UIUX": {
+      "n_transactions": 422,
+      "min_support": 0.03,
+      "frequent_itemsets": 198,
+      "rules_exported_conf20": 519,
+      "strong_rules": 235,
+      "strong_cross_domain": 20
+    }
+  },
+  "niche_scan": {
+    "min_support": 0.01,
+    "min_confidence": 0.6,
+    "min_lift": 5.0,
+    "rules_count": 1066
+  },
+  "sensitivity_table": [
+    {
+      "Segmen": "ALL (N=3,172)",
+      "min_support": 0.1,
+      "min_count": 318,
+      "Frequent_Itemsets": 21,
+      "L1": 18,
+      "L2": 3,
+      "L3": 0,
+      "Rules_All": 6,
+      "Rules_Conf>=0.20": 6,
+      "Rules_Strong(C>=0.5,L>1)": 4
+    },
+    {
+      "Segmen": "ALL (N=3,172)",
+      "min_support": 0.08,
+      "min_count": 254,
+      "Frequent_Itemsets": 40,
+      "L1": 29,
+      "L2": 11,
+      "L3": 0,
+      "Rules_All": 22,
+      "Rules_Conf>=0.20": 22,
+      "Rules_Strong(C>=0.5,L>1)": 14
+    },
+    {
+      "Segmen": "ALL (N=3,172)",
+      "min_support": 0.05,
+      "min_count": 159,
+      "Frequent_Itemsets": 122,
+      "L1": 48,
+      "L2": 61,
+      "L3": 13,
+      "Rules_All": 200,
+      "Rules_Conf>=0.20": 200,
+      "Rules_Strong(C>=0.5,L>1)": 89
+    },
+    {
+      "Segmen": "ALL (N=3,172)",
+      "min_support": 0.03,
+      "min_count": 96,
+      "Frequent_Itemsets": 421,
+      "L1": 86,
+      "L2": 201,
+      "L3": 134,
+      "Rules_All": 1206,
+      "Rules_Conf>=0.20": 1081,
+      "Rules_Strong(C>=0.5,L>1)": 420
+    },
+    {
+      "Segmen": "ALL (N=3,172)",
+      "min_support": 0.02,
+      "min_count": 64,
+      "Frequent_Itemsets": 997,
+      "L1": 103,
+      "L2": 418,
+      "L3": 476,
+      "Rules_All": 3692,
+      "Rules_Conf>=0.20": 2886,
+      "Rules_Strong(C>=0.5,L>1)": 1178
+    },
+    {
+      "Segmen": "ALL (N=3,172)",
+      "min_support": 0.015,
+      "min_count": 48,
+      "Frequent_Itemsets": 1707,
+      "L1": 120,
+      "L2": 644,
+      "L3": 943,
+      "Rules_All": 6946,
+      "Rules_Conf>=0.20": 4854,
+      "Rules_Strong(C>=0.5,L>1)": 1892
+    },
+    {
+      "Segmen": "ALL (N=3,172)",
+      "min_support": 0.01,
+      "min_count": 32,
+      "Frequent_Itemsets": 3411,
+      "L1": 133,
+      "L2": 1054,
+      "L3": 2224,
+      "Rules_All": 15452,
+      "Rules_Conf>=0.20": 9665,
+      "Rules_Strong(C>=0.5,L>1)": 3737
+    },
+    {
+      "Segmen": "SE (N=1,441)",
+      "min_support": 0.1,
+      "min_count": 145,
+      "Frequent_Itemsets": 101,
+      "L1": 34,
+      "L2": 50,
+      "L3": 17,
+      "Rules_All": 202,
+      "Rules_Conf>=0.20": 202,
+      "Rules_Strong(C>=0.5,L>1)": 101
+    },
+    {
+      "Segmen": "SE (N=1,441)",
+      "min_support": 0.05,
+      "min_count": 73,
+      "Frequent_Itemsets": 541,
+      "L1": 58,
+      "L2": 243,
+      "L3": 240,
+      "Rules_All": 1926,
+      "Rules_Conf>=0.20": 1712,
+      "Rules_Strong(C>=0.5,L>1)": 713
+    },
+    {
+      "Segmen": "SE (N=1,441)",
+      "min_support": 0.03,
+      "min_count": 44,
+      "Frequent_Itemsets": 1508,
+      "L1": 74,
+      "L2": 513,
+      "L3": 921,
+      "Rules_All": 6552,
+      "Rules_Conf>=0.20": 4931,
+      "Rules_Strong(C>=0.5,L>1)": 1992
+    },
+    {
+      "Segmen": "SE (N=1,441)",
+      "min_support": 0.02,
+      "min_count": 29,
+      "Frequent_Itemsets": 3034,
+      "L1": 91,
+      "L2": 785,
+      "L3": 2158,
+      "Rules_All": 14518,
+      "Rules_Conf>=0.20": 9478,
+      "Rules_Strong(C>=0.5,L>1)": 3820
+    },
+    {
+      "Segmen": "DS (N=313)",
+      "min_support": 0.1,
+      "min_count": 32,
+      "Frequent_Itemsets": 155,
+      "L1": 30,
+      "L2": 66,
+      "L3": 59,
+      "Rules_All": 486,
+      "Rules_Conf>=0.20": 442,
+      "Rules_Strong(C>=0.5,L>1)": 267
+    },
+    {
+      "Segmen": "DS (N=313)",
+      "min_support": 0.08,
+      "min_count": 26,
+      "Frequent_Itemsets": 247,
+      "L1": 34,
+      "L2": 109,
+      "L3": 104,
+      "Rules_All": 842,
+      "Rules_Conf>=0.20": 720,
+      "Rules_Strong(C>=0.5,L>1)": 447
+    },
+    {
+      "Segmen": "DS (N=313)",
+      "min_support": 0.05,
+      "min_count": 16,
+      "Frequent_Itemsets": 609,
+      "L1": 45,
+      "L2": 212,
+      "L3": 352,
+      "Rules_All": 2536,
+      "Rules_Conf>=0.20": 2058,
+      "Rules_Strong(C>=0.5,L>1)": 1096
+    },
+    {
+      "Segmen": "DS (N=313)",
+      "min_support": 0.03,
+      "min_count": 10,
+      "Frequent_Itemsets": 1428,
+      "L1": 53,
+      "L2": 391,
+      "L3": 984,
+      "Rules_All": 6686,
+      "Rules_Conf>=0.20": 5033,
+      "Rules_Strong(C>=0.5,L>1)": 2265
+    },
+    {
+      "Segmen": "INFRA_SUPPORT (N=761)",
+      "min_support": 0.1,
+      "min_count": 77,
+      "Frequent_Itemsets": 17,
+      "L1": 12,
+      "L2": 4,
+      "L3": 1,
+      "Rules_All": 14,
+      "Rules_Conf>=0.20": 12,
+      "Rules_Strong(C>=0.5,L>1)": 5
+    },
+    {
+      "Segmen": "INFRA_SUPPORT (N=761)",
+      "min_support": 0.05,
+      "min_count": 39,
+      "Frequent_Itemsets": 77,
+      "L1": 23,
+      "L2": 47,
+      "L3": 7,
+      "Rules_All": 136,
+      "Rules_Conf>=0.20": 109,
+      "Rules_Strong(C>=0.5,L>1)": 35
+    },
+    {
+      "Segmen": "INFRA_SUPPORT (N=761)",
+      "min_support": 0.03,
+      "min_count": 23,
+      "Frequent_Itemsets": 206,
+      "L1": 35,
+      "L2": 88,
+      "L3": 83,
+      "Rules_All": 674,
+      "Rules_Conf>=0.20": 533,
+      "Rules_Strong(C>=0.5,L>1)": 182
+    },
+    {
+      "Segmen": "INFRA_SUPPORT (N=761)",
+      "min_support": 0.02,
+      "min_count": 16,
+      "Frequent_Itemsets": 381,
+      "L1": 43,
+      "L2": 144,
+      "L3": 194,
+      "Rules_All": 1452,
+      "Rules_Conf>=0.20": 1024,
+      "Rules_Strong(C>=0.5,L>1)": 336
+    },
+    {
+      "Segmen": "CYBERSECURITY (N=235)",
+      "min_support": 0.1,
+      "min_count": 24,
+      "Frequent_Itemsets": 136,
+      "L1": 22,
+      "L2": 58,
+      "L3": 56,
+      "Rules_All": 452,
+      "Rules_Conf>=0.20": 420,
+      "Rules_Strong(C>=0.5,L>1)": 223
+    },
+    {
+      "Segmen": "CYBERSECURITY (N=235)",
+      "min_support": 0.08,
+      "min_count": 19,
+      "Frequent_Itemsets": 216,
+      "L1": 25,
+      "L2": 87,
+      "L3": 104,
+      "Rules_All": 798,
+      "Rules_Conf>=0.20": 711,
+      "Rules_Strong(C>=0.5,L>1)": 391
+    },
+    {
+      "Segmen": "CYBERSECURITY (N=235)",
+      "min_support": 0.05,
+      "min_count": 12,
+      "Frequent_Itemsets": 523,
+      "L1": 31,
+      "L2": 170,
+      "L3": 322,
+      "Rules_All": 2272,
+      "Rules_Conf>=0.20": 1778,
+      "Rules_Strong(C>=0.5,L>1)": 902
+    },
+    {
+      "Segmen": "CYBERSECURITY (N=235)",
+      "min_support": 0.03,
+      "min_count": 8,
+      "Frequent_Itemsets": 929,
+      "L1": 42,
+      "L2": 263,
+      "L3": 624,
+      "Rules_All": 4270,
+      "Rules_Conf>=0.20": 3100,
+      "Rules_Strong(C>=0.5,L>1)": 1451
+    },
+    {
+      "Segmen": "PM_BA_UIUX (N=422)",
+      "min_support": 0.1,
+      "min_count": 43,
+      "Frequent_Itemsets": 36,
+      "L1": 15,
+      "L2": 18,
+      "L3": 3,
+      "Rules_All": 54,
+      "Rules_Conf>=0.20": 54,
+      "Rules_Strong(C>=0.5,L>1)": 35
+    },
+    {
+      "Segmen": "PM_BA_UIUX (N=422)",
+      "min_support": 0.05,
+      "min_count": 22,
+      "Frequent_Itemsets": 100,
+      "L1": 23,
+      "L2": 45,
+      "L3": 32,
+      "Rules_All": 282,
+      "Rules_Conf>=0.20": 268,
+      "Rules_Strong(C>=0.5,L>1)": 135
+    },
+    {
+      "Segmen": "PM_BA_UIUX (N=422)",
+      "min_support": 0.03,
+      "min_count": 13,
+      "Frequent_Itemsets": 198,
+      "L1": 31,
+      "L2": 83,
+      "L3": 84,
+      "Rules_All": 670,
+      "Rules_Conf>=0.20": 519,
+      "Rules_Strong(C>=0.5,L>1)": 235
+    },
+    {
+      "Segmen": "PM_BA_UIUX (N=422)",
+      "min_support": 0.02,
+      "min_count": 9,
+      "Frequent_Itemsets": 353,
+      "L1": 43,
+      "L2": 136,
+      "L3": 174,
+      "Rules_All": 1316,
+      "Rules_Conf>=0.20": 923,
+      "Rules_Strong(C>=0.5,L>1)": 496
+    }
+  ],
+  "top_5_core_rules_ALL": [
+    {
+      "antecedents_str": "React",
+      "consequents_str": "JavaScript",
+      "support": 0.1008827238335435,
+      "support_count": 320,
+      "confidence": 0.8226221079691517,
+      "lift": 4.174971722365038
+    },
+    {
+      "antecedents_str": "JavaScript",
+      "consequents_str": "React",
+      "support": 0.1008827238335435,
+      "support_count": 320,
+      "confidence": 0.512,
+      "lift": 4.174971722365038
+    },
+    {
+      "antecedents_str": "REST API",
+      "consequents_str": "Git",
+      "support": 0.10056746532156369,
+      "support_count": 319,
+      "confidence": 0.5842490842490843,
+      "lift": 2.8121974131078837
+    },
+    {
+      "antecedents_str": "JavaScript",
+      "consequents_str": "Git",
+      "support": 0.10025220680958385,
+      "support_count": 318,
+      "confidence": 0.5087999999999999,
+      "lift": 2.449034294385432
+    },
+    {
+      "antecedents_str": "MySQL",
+      "consequents_str": "PostgreSQL",
+      "support": 0.0967843631778058,
+      "support_count": 307,
+      "confidence": 0.6822222222222222,
+      "lift": 4.536706266014442
+    }
+  ],
+  "top_5_cross_domain_1to1_ALL": [
+    {
+      "antecedents_str": "C#",
+      "consequents_str": ".NET",
+      "domain_pair": "Programming  |  Backend & API",
+      "support": 0.028688524590163935,
+      "support_count": 91,
+      "confidence": 0.6946564885496184,
+      "lift": 15.301738761662426
+    },
+    {
+      "antecedents_str": ".NET",
+      "consequents_str": "C#",
+      "domain_pair": "Backend & API  |  Programming",
+      "support": 0.028688524590163935,
+      "support_count": 91,
+      "confidence": 0.6319444444444444,
+      "lift": 15.301738761662426
+    },
+    {
+      "antecedents_str": "C++",
+      "consequents_str": "MongoDB",
+      "domain_pair": "Programming  |  Databases & Big Data",
+      "support": 0.02269861286254729,
+      "support_count": 72,
+      "confidence": 0.5142857142857143,
+      "lift": 9.26883116883117
+    },
+    {
+      "antecedents_str": "jQuery",
+      "consequents_str": "Laravel",
+      "domain_pair": "Frontend & Mobile  |  Backend & API",
+      "support": 0.02395964691046658,
+      "support_count": 76,
+      "confidence": 0.6386554621848739,
+      "lift": 9.00362278244631
+    },
+    {
+      "antecedents_str": "Next.js",
+      "consequents_str": "TypeScript",
+      "domain_pair": "Frontend & Mobile  |  Programming",
+      "support": 0.02837326607818411,
+      "support_count": 90,
+      "confidence": 0.6,
+      "lift": 8.030379746835443
+    }
+  ]
+}
