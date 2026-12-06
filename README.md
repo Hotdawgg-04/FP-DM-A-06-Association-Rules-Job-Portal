@@ -41,22 +41,21 @@ FP-DM-A-06-Association Rules Job Portal/
 │   │       ├── remoteok_raw.csv & .json
 │   │       ├── remotive_raw.csv & .json
 │   │       └── FP-DM-A-06-DATASET-GLOBAL-RAW.csv    # Gabungan mentah 4 portal global
-│   └── processed/                                   # Output Data Preparation terpisah per jalur
+│   └── processed/                                   # Output Data Preparation & Modeling terpisah per jalur
 │       ├── SE_DS/                                   # Jalur A: Khusus Software Engineering & Data Science
 │       │   ├── FP-DM-A-06-SE-DS-DATASET-CLEAN.csv          # 1.686 transaksi SE & DS bersih + metadata
-│       │   ├── FP-DM-A-06-SE-DS-APRIORI-MATRIX-ALL.csv     # 1.686 transaksi x 109 skill unik
-│       │   ├── FP-DM-A-06-SE-DS-APRIORI-MATRIX-SE.csv      # 1.383 transaksi x 108 skill unik
-│       │   ├── FP-DM-A-06-SE-DS-APRIORI-MATRIX-DS.csv      # 311 transaksi x 90 skill unik
-│       │   └── FP-DM-A-06-SE-DS-PREP-SUMMARY.json
+│       │   ├── FP-DM-A-06-SE-DS-APRIORI-MATRIX-*.csv       # Matriks biner 1/0 (ALL, SE, DS) — input Apriori
+│       │   ├── FP-DM-A-06-SE-DS-ITEMSETS-ALL.csv           # 1.238 frequent itemsets (max_len=3)
+│       │   ├── FP-DM-A-06-SE-DS-RULES-*.csv                # Association rules + metrik (ALL, SE, DS, NICHE)
+│       │   ├── FP-DM-A-06-SE-DS-PREP-SUMMARY.json
+│       │   └── FP-DM-A-06-SE-DS-MODEL-SUMMARY.json
 │       └── ALL_IT/                                  # Jalur B: Cakupan All-IT / ICT (7 Rumpun)
 │           ├── FP-DM-A-06-ALL-IT-DATASET-CLEAN.csv         # 3.172 transaksi All-IT bersih + metadata
-│           ├── FP-DM-A-06-ALL-IT-APRIORI-MATRIX-ALL.csv    # 3.172 transaksi x 152 skill unik
-│           ├── FP-DM-A-06-ALL-IT-APRIORI-MATRIX-SE.csv     # 1.441 transaksi x 151 skill
-│           ├── FP-DM-A-06-ALL-IT-APRIORI-MATRIX-DS.csv     # 313 transaksi x 108 skill
-│           ├── FP-DM-A-06-ALL-IT-APRIORI-MATRIX-INFRA-SUPPORT.csv # 761 x 112 skill
-│           ├── FP-DM-A-06-ALL-IT-APRIORI-MATRIX-CYBERSECURITY.csv # 235 x 88 skill
-│           ├── FP-DM-A-06-ALL-IT-APRIORI-MATRIX-PM-BA-UIUX.csv    # 422 x 113 skill
-│           └── FP-DM-A-06-ALL-IT-PREP-SUMMARY.json
+│           ├── FP-DM-A-06-ALL-IT-APRIORI-MATRIX-*.csv      # Matriks biner 1/0 (ALL + 5 segmen rumpun)
+│           ├── FP-DM-A-06-ALL-IT-ITEMSETS-ALL.csv          # 997 frequent itemsets (max_len=3)
+│           ├── FP-DM-A-06-ALL-IT-RULES-*.csv               # Association rules + metrik (ALL, SE, DS, INFRA-SUPPORT, CYBERSECURITY, PM-BA-UIUX, NICHE)
+│           ├── FP-DM-A-06-ALL-IT-PREP-SUMMARY.json
+│           └── FP-DM-A-06-ALL-IT-MODEL-SUMMARY.json
 ├── 01_Scraping_Portal_Indonesia.ipynb               # Data Acquisition Lokal Utama (6 Portal: 9.564 baris)
 ├── 01b_Official_API_Access_Indonesia.ipynb          # Data Acquisition via API Access (5 Sumber: 1.723 baris)
 ├── 01c_Scraping_Ekspansi_IT_Indonesia.ipynb         # Ekspansi Terfokus Sub-Bidang IT Non-SE/DS (4 Portal: 2.334 baris)
@@ -65,6 +64,8 @@ FP-DM-A-06-Association Rules Job Portal/
 ├── 03b_Data_Understanding_and_EDA_All_IT.ipynb      # Step 2 (Jalur All-IT / ICT): Data Understanding (13.621 baris)
 ├── 04_Data_Preparation.ipynb                        # Step 3 (Jalur SE & DS): 1.686 transaksi bersih -> processed/SE_DS/
 ├── 04b_Data_Preparation_All_IT.ipynb                # Step 3 (Jalur All-IT / ICT): 3.172 transaksi bersih -> processed/ALL_IT/
+├── 05_Data_Modeling_&_Evaluation.ipynb              # Step 4 & 5 (Jalur SE & DS): Apriori, Sensitivitas, Evaluasi, & Visualisasi
+├── 05b_Data_Modeling_&_Evaluation_All_IT.ipynb      # Step 4 & 5 (Jalur All-IT / ICT): Apriori Lintas 7 Rumpun & Perbandingan Jalur
 ├── .env.example                                     # Template variabel API Key untuk tim
 ├── .gitignore                                       # Melindungi .env dan file sementara agar tidak ter-push
 ├── requirements.txt                                 # Daftar library Python proyek
@@ -86,8 +87,9 @@ FP-DM-A-06-Association Rules Job Portal/
 | **2d+. Data Understanding (All-IT)** | `03b_Data_Understanding_and_EDA_All_IT.ipynb` | **Selesai (`13.621` baris)** | Audit kualitas & EDA gabungan `01` + `01c` + `01b` pada 7 rumpun All-IT / ICT. |
 | **3. Data Preparation (SE & DS)** | `04_Data_Preparation.ipynb` | **Selesai (`1.686` transaksi)** | 4-Tier Dedup + anti-substring regex -> **`1.686` transaksi valid** (`109` skill; SE=`1.383`, DS=`311`) di `data/processed/SE_DS/`. |
 | **3+. Data Preparation (All-IT)** | `04b_Data_Preparation_All_IT.ipynb` | **Selesai (`3.172` transaksi)** | 4-Tier Dedup + 7 rumpun + `152` skill -> **`3.172` transaksi valid** di `data/processed/ALL_IT/`. |
-| **4. Modeling & 5. Evaluation** | *(Berikutnya: `05_Modeling_Apriori.ipynb`)* | **Belum dibuat** | Algoritma **Apriori** (`mlxtend`), skenario `min_support`, *Scatter/Heatmap/Network Graph* (Modul Eps 7). |
-| **6. Deployment (Streamlit)** | *(Berikutnya: `app.py`)* | **Belum dibuat** | Aplikasi Streamlit interaktif (EDA + filter aturan asosiasi + *network graph* skill). |
+| **4. Modeling & 5. Evaluation (SE & DS)** | `05_Data_Modeling_&_Evaluation.ipynb` | **Selesai (`1.602` strong rules ALL)** | Apriori (`max_len=3`), uji sensitivitas `min_support`, evaluasi *Support/Confidence/Lift/Leverage/Conviction/Zhang*, 6 visualisasi (Modul Eps 7 + Samwi et al.). |
+| **4+. Modeling & 5+. Evaluation (All-IT)** | `05b_Data_Modeling_&_Evaluation_All_IT.ipynb` | **Selesai (`1.178` strong rules ALL)** | Apriori agregat `ALL` (`min_support=0.02`) + 5 segmen rumpun (`SE, DS, INFRA_SUPPORT, CYBERSECURITY, PM_BA_UIUX`) + `NICHE` + perbandingan Jalur A vs B. |
+| **6. Deployment (Streamlit)** | *(Berikutnya: `app.py`)* | **Belum dibuat** | Aplikasi Streamlit interaktif (EDA + eksplorasi aturan asosiasi + visualisasi *network* + rekomendasi skill). |
 
 ---
 
