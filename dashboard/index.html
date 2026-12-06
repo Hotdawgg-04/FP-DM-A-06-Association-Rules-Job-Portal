@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Analisis Asosiasi Keahlian IT Indonesia — Apriori</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Left Global Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Kontrol Dataset dan Parameter Apriori">
+      <div class="sidebar-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="5" r="2.5"></circle>
+            <circle cx="5" cy="18" r="2.5"></circle>
+            <circle cx="19" cy="18" r="2.5"></circle>
+            <line x1="10.7" y1="7.2" x2="6.3" y2="15.8"></line>
+            <line x1="13.3" y1="7.2" x2="17.7" y2="15.8"></line>
+            <line x1="7.5" y1="18" x2="16.5" y2="18"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">IT Skill Association</div>
+          <div class="brand-subtitle">Job Portal Indonesia • Apriori</div>
+        </div>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" type="button" aria-label="Tutup sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <!-- Section 1: Track -->
+        <section class="sidebar-section">
+          <h2 class="sidebar-heading">1. PILIH JALUR DATASET (TRACK)</h2>
+          <div class="track-list" role="radiogroup" aria-label="Pilih Jalur Dataset">
+            <button type="button" class="track-card is-active" data-track="B" role="radio" aria-checked="true">
+              <span class="track-radio" aria-hidden="true"></span>
+              <span class="track-label">Jalur B — All-IT 7 Rumpun (3.172)</span>
+            </button>
+            <button type="button" class="track-card" data-track="A" role="radio" aria-checked="false">
+              <span class="track-radio" aria-hidden="true"></span>
+              <span class="track-label">Jalur A — Fokus SE &amp; Data Science (1.686)</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Section 2: Segment / Rumpun -->
+        <section class="sidebar-section">
+          <h2 class="sidebar-heading">2. SEGMEN / RUMPUN PROFESI IT</h2>
+          <div class="select-wrapper">
+            <select id="segmentSelect" class="sidebar-select" aria-label="Segmen atau Rumpun Profesi IT"></select>
+            <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div class="chip-grid" id="segmentChips" role="group" aria-label="Filter cepat rumpun profesi"></div>
+        </section>
+
+        <!-- Section 3: Apriori Thresholds -->
+        <section class="sidebar-section">
+          <h2 class="sidebar-heading">3. THRESHOLD EVALUASI APRIORI</h2>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="minSupportInput" class="slider-label">Min Support</label>
+              <output id="minSupportReadout" class="slider-readout" for="minSupportInput">0.020 (≥64 job)</output>
+            </div>
+            <input id="minSupportInput" class="range-slider" type="range" min="0.005" max="0.100" step="0.005" value="0.020" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="minConfidenceInput" class="slider-label">Min Confidence</label>
+              <output id="minConfidenceReadout" class="slider-readout" for="minConfidenceInput">0.50 (50%)</output>
+            </div>
+            <input id="minConfidenceInput" class="range-slider" type="range" min="0.10" max="0.95" step="0.05" value="0.50" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <label for="minLiftInput" class="slider-label">Min Lift Ratio</label>
+              <output id="minLiftReadout" class="slider-readout" for="minLiftInput">1.00 (Lift &gt; 1)</output>
+            </div>
+            <input id="minLiftInput" class="range-slider" type="range" min="0.80" max="3.00" step="0.05" value="1.00" />
+          </div>
+
+          <div class="toggle-row">
+            <label for="crossDomainToggle" class="toggle-label">Hanya Cross-Domain Rules</label>
+            <label class="switch">
+              <input type="checkbox" id="crossDomainToggle" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="skillSearchInput" type="search" class="search-input" placeholder="Cari skill (mis. Python, Docker)..." autocomplete="off" />
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidebar Footer Metadata -->
+      <footer class="sidebar-footer">
+        <div class="meta-card">
+          <div class="meta-title">
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span>Kelompok FP-DM-A-06</span>
+          </div>
+          <p class="meta-line">Data Mining Kelas A • CRISP-DM</p>
+          <p class="meta-line">11 Portal Kerja Indonesia (2025–2026)</p>
+          <p class="meta-line">Algoritma: Apriori (mlxtend)</p>
+        </div>
+      </footer>
+    </aside>
+
+    <!-- Right Main Workspace -->
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-main">
+          <div class="topbar-title-group">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Buka menu kontrol">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <div>
+              <h1 class="page-title">Dashboard Analisis Asosiasi Keahlian IT Indonesia</h1>
+              <p class="page-subtitle">Pemetaan Permintaan Skill Lintas 11 Job Portal Indonesia Menggunakan Association Rule Mining (Apriori)</p>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <div class="status-pill" id="activeTrackPill" aria-live="polite">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="activeTrackPillText">Jalur B Aktif • N = 3.172 • 152 Skill</span>
+            </div>
+            <button type="button" class="btn-export" id="exportCsvBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Unduh Rules (.CSV)</span>
+            </button>
+          </div>
+        </div>
+
+        <nav class="subnav" aria-label="Navigasi Halaman Dashboard">
+          <button type="button" class="subnav-tab is-active" data-tab="overview">1. Overview &amp; Funnel</button>
+          <button type="button" class="subnav-tab" data-tab="eda">2. Eksplorasi Data (EDA)</button>
+          <button type="button" class="subnav-tab" data-tab="modeling">3. Modeling &amp; Evaluasi</button>
+          <button type="button" class="subnav-tab" data-tab="network">4. Jaringan Skill (Network)</button>
+          <button type="button" class="subnav-tab" data-tab="simulation">5. Rekomendasi Skill (Simulasi)</button>
+        </nav>
+      </header>
+
+      <main class="workspace" id="workspace">
+        <!-- TAB 1: OVERVIEW & FUNNEL (rendered from tabs/tab1-overview.js) -->
+        <section class="tab-panel is-active" id="tab-overview" aria-labelledby="tab-overview-heading"></section>
+
+        <!-- TAB 2: EKSPLORASI DATA (EDA) (rendered from tabs/tab2-eda.js) -->
+        <section class="tab-panel" id="tab-eda" aria-labelledby="tab-eda-heading"></section>
+
+        <!-- TAB 3: MODELING & EVALUASI (rendered from tabs/tab3-modeling.js) -->
+        <section class="tab-panel" id="tab-modeling" aria-labelledby="tab-modeling-heading"></section>
+
+        <!-- TAB 4: JARINGAN SKILL (NETWORK) (rendered from tabs/tab4-network.js) -->
+        <section class="tab-panel" id="tab-network" aria-labelledby="tab-network-heading"></section>
+
+        <!-- TAB 5: REKOMENDASI SKILL (SIMULASI) (rendered from tabs/tab5-simulation.js) -->
+        <section class="tab-panel" id="tab-simulation" aria-labelledby="tab-simulation-heading"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="tabs/tab1-overview.js"></script>
+  <script src="tabs/tab2-eda.js"></script>
+  <script src="tabs/tab3-modeling.js"></script>
+  <script src="tabs/tab4-network.js"></script>
+  <script src="tabs/tab5-simulation.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
